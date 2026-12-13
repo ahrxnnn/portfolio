@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Dark mode is toggled by adding the "dark" class to <html> (see ThemeContext). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-montserrat);
+}
+
+@theme {
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-twinkle: twinkle 6s ease-in-out infinite alternate;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Starry background: small coloured dots drawn with radial gradients. */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgb(168 85 247 / 0.8), transparent),
+    radial-gradient(1px 1px at 120px 80px, rgb(96 165 250 / 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, rgb(236 72 153 / 0.6), transparent),
+    radial-gradient(1px 1px at 300px 40px, rgb(161 161 170 / 0.6), transparent),
+    radial-gradient(1px 1px at 360px 210px, rgb(168 85 247 / 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 60px 250px, rgb(96 165 250 / 0.5), transparent),
+    radial-gradient(1px 1px at 250px 300px, rgb(161 161 170 / 0.5), transparent);
+  background-size: 400px 340px;
+}
